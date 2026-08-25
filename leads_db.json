@@ -1,0 +1,38 @@
+[
+  {
+    "id": "YM-2026-9041",
+    "name": "Abhishek Kashyap",
+    "email": "abhishek@blueshoretech.com",
+    "company": "Blueshore Technologies",
+    "scope": "Full B2B Operating System",
+    "budget": "$15,000 – $30,000",
+    "message": "Need operating system CRM with Gemini AI assistant and real-time visitor telemetry feeding analytics dashboards.",
+    "score": 96,
+    "status": "Won",
+    "date": "2026-08-20"
+  },
+  {
+    "id": "YM-2026-8812",
+    "name": "Vikram Malhotra",
+    "email": "v.malhotra@cloudpulse.io",
+    "company": "CloudPulse FinOps",
+    "scope": "Cloud Governance & FinOps Optimization",
+    "budget": "$15,000 – $30,000",
+    "message": "AWS infrastructure cost optimization and zero-trust IAM policy automation targeting 30% cloud spend reduction.",
+    "score": 92,
+    "status": "Proposal Sent",
+    "date": "2026-08-22"
+  },
+  {
+    "id": "YM-2026-8540",
+    "name": "Sarah Jenkins",
+    "email": "sarah.j@londonberry.co.uk",
+    "company": "London Berry Clothing",
+    "scope": "Backend Systems & High-Throughput APIs",
+    "budget": "$5,000 – $15,000",
+    "message": "Headless Next.js storefront API integration with Django REST backend serving 200+ exclusive retail outlets.",
+    "score": 88,
+    "status": "Qualified",
+    "date": "2026-08-24"
+  }
+]
