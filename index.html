@@ -104,7 +104,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -114,6 +114,8 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  width: 100%;
+  position: relative;
   transition: background 0.4s var(--ease), color 0.4s var(--ease);
 }
 body.lock { overflow: hidden; }
@@ -352,6 +354,74 @@ h1 mark { background: none; color: var(--cobalt); }
   overflow: hidden; margin-top: 14px; opacity: 0;
   box-shadow: var(--shadow-sm); animation: fade 0.9s 0.75s var(--ease) forwards;
 }
+
+/* PC / Desktop view specific hero adjustments - Fits Hero + Marquee perfectly in 100vh */
+@media (min-width: 1081px) {
+  .hero {
+    height: calc(100vh - 64px - 52px);
+    min-height: 540px;
+    padding-block: clamp(12px, 1.8vh, 22px);
+    display: flex;
+    align-items: center;
+  }
+  .hero__grid {
+    height: 100%;
+    align-items: stretch;
+  }
+  .hero__main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+    line-height: 1.04;
+  }
+  .hero__sub {
+    font-size: clamp(0.92rem, 1vw, 1.02rem);
+    line-height: 1.48;
+    max-width: 50ch;
+    margin-top: 10px;
+  }
+  .hero__pillars {
+    margin-top: 12px !important;
+  }
+  .hero__pillars .chip {
+    font-size: 0.62rem !important;
+    padding: 4px 10px !important;
+  }
+  .hero__acts {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  .hero__stats {
+    margin-top: auto;
+  }
+  .hero__side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  .heroFig {
+    max-width: 250px;
+  }
+  .heroFig__frame img {
+    height: clamp(240px, 30vh, 310px);
+  }
+  .triage {
+    margin-top: auto;
+    padding: 12px 14px;
+  }
+  .marq {
+    height: 52px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+}
+
 .stat { background: var(--bg-card); padding: 10px 12px; transition: background 0.3s; }
 .stat:hover { background: var(--bg-card-subtle); }
 .stat b {
@@ -458,15 +528,20 @@ h1 mark { background: none; color: var(--cobalt); }
 
 /* Continuous Tech Ticker / Marquee */
 .marq {
-  border-block: 1px solid var(--rule-strong); overflow: hidden; padding: 15px 0;
+  border-block: 1px solid var(--rule-strong); overflow: hidden; padding: 14px 0;
   background: var(--bg-card); position: relative; z-index: 3; box-shadow: var(--shadow-sm);
+  display: flex; align-items: center;
 }
-.marq__t { display: flex; width: max-content; animation: slide 46s linear infinite; }
+.marq__t {
+  display: flex; align-items: center; flex: 0 0 auto; width: max-content; min-width: max-content;
+  animation: slide 46s linear infinite; will-change: transform;
+}
 .marq:hover .marq__t { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 .marq__t span {
   font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--text); padding: 0 32px; white-space: nowrap; display: flex; align-items: center; gap: 32px;
+  color: var(--text); padding: 0 32px; white-space: nowrap; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 32px; line-height: 1;
 }
 .marq__t span::after { content: "◆"; color: var(--cobalt); font-size: 0.55rem; }
 
@@ -645,7 +720,7 @@ h1 mark { background: none; color: var(--cobalt); }
 .case { background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: clamp(20px, 2.8vw, 36px); display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(20px, 3vw, 44px); box-shadow: var(--shadow-sm); transition: border-color 0.4s, box-shadow 0.4s; }
 .case:hover { border-color: var(--cobalt-border); box-shadow: var(--shadow); }
 .case__idx { font-family: var(--mono); font-size: 0.63rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cobalt); margin-bottom: 10px; }
-.case h3 { font-size: clamp(1.35rem, 2.4vw, 1.8rem); margin-bottom: 10px; line-height: 1.15; }
+.case h3 { font-size: clamp(1.05rem, 1.32vw, 1.32rem); margin-bottom: 10px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .case__p { font-size: 0.92rem; color: var(--text-muted); font-weight: 350; }
 .facts { margin-top: 16px; border-top: 1px solid var(--rule); }
 .fact { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 0.72rem; }
@@ -665,12 +740,12 @@ h1 mark { background: none; color: var(--cobalt); }
 .metric__delta { font-family: var(--mono); font-size: 0.62rem; color: var(--text-subtle); margin-top: 4px; letter-spacing: 0.05em; }
 
 /* Testimonials */
-.quotes { margin-top: var(--gy); display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
-.q { padding: clamp(20px, 2.5vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.quotes { margin-top: var(--gy); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.q { padding: clamp(20px, 2.5vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; height: 100%; }
 .q--lead { background: var(--bg-card); }
 .q__mark { font-family: var(--display); font-size: 2.8rem; line-height: 0.5; color: var(--cobalt); font-weight: 800; margin-bottom: 10px; display: block; }
-.q p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.42; color: var(--text); }
-.q--lead p { font-size: clamp(1.08rem, 1.7vw, 1.4rem); line-height: 1.36; }
+.q p { font-family: var(--display); font-weight: 500; letter-spacing: -0.015em; font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.45; color: var(--text); }
+.q--lead p { font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.45; }
 .q__who { border-top: 1px solid var(--rule); padding-top: 14px; font-family: var(--mono); font-size: 0.72rem; }
 .q__who b { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
 .q__who span { color: var(--text-subtle); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -820,6 +895,36 @@ h1 mark { background: none; color: var(--cobalt); }
 .cert-info b { display: block; font-family: var(--display); font-weight: 600; font-size: 0.88rem; color: var(--text); margin-bottom: 2px; line-height: 1.2; }
 .cert-info span { display: block; font-family: var(--mono); font-size: 0.62rem; color: var(--text-subtle); letter-spacing: 0.06em; text-transform: uppercase; }
 
+/* Business Growth & Scaling Framework Base Component Styles */
+.growth-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: var(--gy);
+}
+.growth-card {
+  background: var(--bg-card); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 22px 20px; box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.growth-card:hover {
+  border-color: var(--cobalt-border); transform: translateY(-4px); box-shadow: var(--shadow);
+}
+.growth-card__num {
+  font-family: var(--mono); font-size: 0.65rem; font-weight: 700; color: var(--cobalt);
+  letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px;
+}
+.growth-card h3 {
+  font-size: 1.02rem; margin-bottom: 8px; line-height: 1.25; color: var(--text); font-weight: 700;
+}
+.growth-card p {
+  font-size: 0.86rem; color: var(--text-muted); font-weight: 350; line-height: 1.5; margin: 0 0 14px 0;
+}
+.growth-card__badge {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; font-family: var(--mono);
+  font-size: 0.62rem; font-weight: 600; color: var(--mint); background: var(--mint-soft);
+  padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(5, 150, 105, 0.25);
+  line-height: 1.2; margin-top: auto;
+}
+
 /* Responsive Layout Breakpoints */
 @media(max-width: 1320px) {
   .nav__links { gap: 20px; }
@@ -831,10 +936,33 @@ h1 mark { background: none; color: var(--cobalt); }
   .nav__cta { padding: 10px 14px; }
 }
 @media(max-width: 1080px) {
+  .hero {
+    height: auto; min-height: calc(100vh - 64px - 52px);
+    padding-block: clamp(16px, 3vh, 28px) 0; display: flex; flex-direction: column; justify-content: space-between;
+  }
   .hero__grid, .proj, .proj--split, .contact__grid, .case, .quotes, .about { grid-template-columns: 1fr; }
-  .hero__grid { gap: 0; }
-  .hero__side { margin-top: clamp(40px, 8vh, 64px); padding-top: 24px; border-top: 1px dashed var(--rule); }
-  .heroFig { max-width: 540px; }
+  .hero__grid { gap: 0; flex: 1; display: flex; flex-direction: column; }
+  .hero__main {
+    min-height: calc(100vh - 64px - 52px - 36px); display: flex; flex-direction: column;
+    justify-content: space-between; padding-bottom: 0;
+  }
+  .hero h1 { font-size: clamp(1.75rem, 6vw, 2.45rem); line-height: 1.1; margin-top: 8px; }
+  .hero__sub { font-size: clamp(0.85rem, 3.2vw, 0.96rem); line-height: 1.48; max-width: none; margin-top: 10px; }
+  .hero__pillars {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    gap: 6px; padding-bottom: 4px; margin-top: 14px !important; scrollbar-width: none;
+  }
+  .hero__pillars::-webkit-scrollbar { display: none; }
+  .hero__pillars .chip { flex: 0 0 auto; white-space: nowrap; font-size: clamp(0.56rem, 2.2vw, 0.65rem); padding: 5px 9px; }
+  .hero__acts { margin-top: 14px; gap: 8px; }
+  .hero__stats { grid-template-columns: repeat(4, 1fr); margin-top: auto; gap: 1px; margin-bottom: 0; }
+  .stat { padding: 10px 4px; text-align: center; }
+  .stat b { font-size: clamp(1rem, 3.8vw, 1.35rem); margin-bottom: 2px; line-height: 1.1; }
+  .stat span { font-size: clamp(0.44rem, 1.8vw, 0.52rem); letter-spacing: 0.02em; line-height: 1.25; }
+  .hero__side { margin-top: clamp(40px, 8vh, 64px); padding-top: 32px; border-top: 1px dashed var(--rule); height: auto; }
+  .heroFig { max-width: 100%; }
+  .heroFig__frame img { height: clamp(280px, 45vh, 380px); width: 100%; object-fit: cover; }
+  .triage { margin-top: 24px; padding: 18px 16px; }
   .layer { grid-template-columns: 1fr; gap: 14px; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .about { row-gap: clamp(24px, 3vw, 36px); }
@@ -846,36 +974,41 @@ h1 mark { background: none; color: var(--cobalt); }
   .spot { display: none; }
   .benchmarks-grid { grid-template-columns: 1fr 1fr; }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
+  .growth-grid { grid-template-columns: repeat(2, 1fr); }
+  .roi-calc__grid { grid-template-columns: 1fr; }
 }
+
 @media(max-width: 1024px) {
   .nav__overlay {
-    position: fixed; inset: 0; background: rgba(6, 8, 13, 0.55);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(6, 8, 13, 0.7);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     z-index: 140; opacity: 0; pointer-events: none;
     transition: opacity 0.35s ease;
   }
   .nav__overlay.open { opacity: 1; pointer-events: auto; }
   .nav__links {
     position: fixed; top: 0; right: 0; bottom: 0;
-    width: min(300px, 58vw); height: 100vh; background: var(--bg);
+    width: min(320px, 82vw); height: 100vh; background: var(--bg-card);
     border-left: 1px solid var(--rule); flex-direction: column; align-items: stretch; gap: 0;
-    padding: 72px 0 28px; display: flex; z-index: 150;
-    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.25);
-    transform: translateX(101%); transition: transform 0.4s var(--ease);
-    overflow-y: auto;
+    padding: 76px 0 28px; display: flex; z-index: 150;
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.35);
+    transform: translateX(101%); transition: transform 0.4s var(--ease), visibility 0.4s ease;
+    overflow-y: auto; visibility: hidden; pointer-events: none;
   }
-  .nav__links.open { transform: translateX(0); }
+  .nav__links.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
   .nav__links a {
-    padding: 16px 22px; border-bottom: 1px solid var(--rule);
-    font-size: 0.76rem; font-family: var(--mono); letter-spacing: 0.12em;
+    padding: 16px 24px; border-bottom: 1px solid var(--rule);
+    font-size: 0.78rem; font-family: var(--mono); font-weight: 600; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--text); transition: background 0.2s, color 0.2s;
+    min-height: 48px; display: flex; align-items: center; justify-content: space-between;
   }
-  .nav__links a:hover { background: var(--cobalt-soft); color: var(--cobalt); }
-  .nav__links a.nav__now { display: block; }
+  .nav__links a:hover, .nav__links a:active { background: var(--cobalt-soft); color: var(--cobalt); }
+  .nav__links a.nav__now { display: flex; }
   .nav__links a::after { display: none; }
-  .burger { display: flex; z-index: 160; }
+  .burger { display: flex; z-index: 160; width: 42px; height: 42px; }
   .nav__cta { display: none; }
 }
+
 @media(max-width: 900px) {
   .shots__row { grid-template-columns: 1fr; }
   .shots__row .shot__media { height: auto; }
@@ -883,39 +1016,76 @@ h1 mark { background: none; color: var(--cobalt); }
   .shots, .shots__row { gap: 20px; }
   .work { gap: 24px; }
 }
+
 @media(max-width: 780px) {
-  .svc, .steps { grid-template-columns: 1fr; }
+  .eyebrow,
+  .sect > .wrap > .eyebrow,
+  .sect > .wrap > h2,
+  .sect > .wrap > .lede,
+  .about__head {
+    justify-content: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .sect h2, .about__head h2, .sect > .wrap > h2 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: clamp(1.25rem, 4.8vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .sect > .wrap > .lede {
+    max-width: 48ch;
+  }
+  .card, .svc__card, .growth-card, .bench-card, .cert-card, .proj, .case, .q, .step, .about__fact, .roi-stat, .facts, .metric, .job, .layer {
+    text-align: left;
+  }
+  .svc, .steps, .quotes { grid-template-columns: 1fr; }
+  .growth-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+  .growth-card { padding: 20px 18px; border-radius: var(--radius); }
   .about__facts { grid-template-columns: 1fr 1fr; }
   .job { grid-template-columns: 1fr; gap: 10px; }
   .job__when { padding-top: 0; }
   .triage__ans { flex-direction: column; }
-  .arch { font-size: 0.68rem; padding: 18px; line-height: 1.75; }
+  .arch { font-size: 0.68rem; padding: 16px; line-height: 1.7; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .metric__val { white-space: normal; text-align: right; }
   .metric { margin-bottom: 22px; }
   .doc__frame { padding: 10px; }
   .doc__cap { padding: 16px 18px; }
   .lb__stage img { max-height: none; }
   .heroFig { max-width: none; }
-  .q { gap: 22px; }
+  .q { gap: 22px; padding: 24px 20px; }
   .plist li { padding-block: 10px; }
   .benchmarks-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(4, 1fr); margin-top: 16px; gap: 1px; }
+  .kpi { padding: 10px 4px; text-align: center; }
+  .kpi b { font-size: clamp(0.88rem, 3.2vw, 1.25rem); margin-bottom: 2px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi span { font-size: clamp(0.44rem, 1.6vw, 0.52rem); letter-spacing: 0.02em; line-height: 1.2; display: block; }
+  .case h3 { white-space: normal; word-break: break-word; font-size: clamp(1.2rem, 4.5vw, 1.45rem); }
+  .roi-calc__outputs { grid-template-columns: repeat(2, 1fr); padding: 20px 16px; gap: 18px 14px; }
+  .roi-stat b { font-size: clamp(1.3rem, 4.5vw, 1.65rem); }
 }
+
 @media(max-width: 520px) {
   .hero__acts { flex-direction: row; gap: 8px; align-items: center; }
-  .hero__acts .btn { flex: 1; padding: 9px 6px; font-size: 0.62rem; letter-spacing: 0.06em; text-align: center; justify-content: center; white-space: nowrap; }
-  .hero__stats { grid-template-columns: repeat(4, 1fr); }
-  .stat { padding: 10px 4px; text-align: center; }
-  .stat b { font-size: clamp(1.05rem, 3.4vw, 1.35rem); margin-bottom: 2px; }
-  .stat span { font-size: 0.48rem; letter-spacing: 0.03em; line-height: 1.25; }
+  .hero__acts .btn { flex: 1; padding: 10px 6px; font-size: 0.62rem; letter-spacing: 0.06em; min-height: 42px; text-align: center; justify-content: center; white-space: nowrap; }
+  .hero__stats, .kpis { grid-template-columns: repeat(4, 1fr); }
+  .stat, .kpi { padding: 8px 3px; text-align: center; }
+  .stat b, .kpi b { font-size: clamp(0.85rem, 3.2vw, 1.2rem); margin-bottom: 2px; }
+  .stat span, .kpi span { font-size: 0.44rem; letter-spacing: 0.02em; line-height: 1.2; }
   .chip { font-size: 0.62rem; padding: 5px 9px; }
   .proj__label, .case__idx { letter-spacing: 0.14em; }
-  .q { padding: 26px 22px; }
-  .svc__card, .step { padding: 26px 22px; }
+  .q { padding: 22px 18px; }
+  .svc__card, .step { padding: 22px 18px; }
+  .roi-calc__outputs { grid-template-columns: 1fr 1fr; }
 }
+
 @media(max-width: 370px) {
-  .kpis, .about__facts { grid-template-columns: 1fr; }
-  .hero__acts .btn { font-size: 0.58rem; padding: 8px 4px; }
+  .about__facts, .roi-calc__outputs { grid-template-columns: 1fr; }
+  .hero__acts .btn { font-size: 0.6rem; padding: 10px 6px; }
 }
 @media(max-width: 560px) {
   .brand { font-size: 0.82rem; }
@@ -970,7 +1140,7 @@ h1 mark { background: none; color: var(--cobalt); }
 
 <header class="hero" id="top">
   <div class="wrap hero__grid">
-    <div>
+    <div class="hero__main">
       <div class="pill"><span class="dot"></span>Available for freelance engagements</div>
       <h1>
         <span class="ln"><span>I don't start <em>with</em> <mark>AI</mark>.</span></span>
@@ -1000,7 +1170,7 @@ h1 mark { background: none; color: var(--cobalt); }
       </div>
     </div>
 
-    <div class="hero__side">
+    <div class="hero__side rv" style="--d:.06s">
       <figure class="heroFig">
         <div class="heroFig__frame">
           <img src="assets/hero-portrait.webp" width="768" height="512" decoding="async"
@@ -1050,7 +1220,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="approach">
   <div class="wrap">
     <p class="eyebrow rv">How I decide</p>
-    <h2 class="rv" style="--d:.06s">Not every workflow<br>needs a model.</h2>
+    <h2 class="rv" style="--d:.06s">Not every workflow needs a model.</h2>
     <p class="lede rv" style="--d:.12s">
       Most of what arrives labelled as an AI problem is a workflow problem wearing a costume.
       I diagnose the process first, then pick the cheapest thing that holds: <span class="hl">rules where
@@ -1118,13 +1288,41 @@ h1 mark { background: none; color: var(--cobalt); }
         </div>
       </div>
     </div>
+
+    <!-- Business Scaling & Growth Framework -->
+    <div class="growth-grid rv" style="--d:.3s">
+      <div class="growth-card">
+        <div class="growth-card__num">PILLAR 01</div>
+        <h3>Revenue &amp; High-Concurrency Scale</h3>
+        <p>Eliminating database locks, N+1 query bottlenecks, and server crashes during flash sales and peak marketing surges.</p>
+        <span class="growth-card__badge">26.6x Peak Capacity Boost</span>
+      </div>
+      <div class="growth-card">
+        <div class="growth-card__num">PILLAR 02</div>
+        <h3>FinOps &amp; Infrastructure Optimization</h3>
+        <p>Cutting cloud waste, right-sizing databases, and implementing edge caching to lower monthly AWS bill by 60%+.</p>
+        <span class="growth-card__badge">68.2% Infra Cost Cut</span>
+      </div>
+      <div class="growth-card">
+        <div class="growth-card__num">PILLAR 03</div>
+        <h3>Automated Workflows &amp; AI Deflection</h3>
+        <p>Deploying retrieval-grounded AI assistants and prompt firewalls to resolve repetitive customer inquiries with 0 hallucinations.</p>
+        <span class="growth-card__badge">84.2% Support Deflected</span>
+      </div>
+      <div class="growth-card">
+        <div class="growth-card__num">PILLAR 04</div>
+        <h3>Zero-Downtime &amp; Uptime Protection</h3>
+        <p>Containerized Docker pipelines, Terraform IaC, automated rollbacks, and zero-trust security for 99.99% system availability.</p>
+        <span class="growth-card__badge">99.99% Uptime SLA</span>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="sect" id="stack">
   <div class="wrap">
     <p class="eyebrow rv">The stack, by layer</p>
-    <h2 class="rv" style="--d:.06s">What I reach for,<br>and why.</h2>
+    <h2 class="rv" style="--d:.06s">What I reach for, and why.</h2>
     <div class="stack rv" style="--d:.12s">
       <div class="layer">
         <div class="layer__name"><i></i>Frontend</div>
@@ -1158,7 +1356,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="current">
   <div class="wrap">
     <p class="eyebrow rv">In development</p>
-    <h2 class="rv" style="--d:.06s">What I'm building<br>right now.</h2>
+    <h2 class="rv" style="--d:.06s">What I'm building right now.</h2>
     <div class="work">
       <article class="proj proj--now rv" style="--d:.07s">
         <div class="proj__body">
@@ -1221,7 +1419,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="work">
   <div class="wrap">
     <p class="eyebrow rv">Selected work</p>
-    <h2 class="rv" style="--d:.06s">Systems already<br>in production.</h2>
+    <h2 class="rv" style="--d:.06s">Systems already in production.</h2>
     <div class="work">
       <article class="proj rv">
         <div class="proj__body">
@@ -1330,7 +1528,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="platform">
   <div class="wrap">
     <p class="eyebrow rv">Inside the platform</p>
-    <h2 class="rv" style="--d:.06s">The interface,<br>not a mockup.</h2>
+    <h2 class="rv" style="--d:.06s">The interface, not a mockup.</h2>
     <p class="lede rv" style="--d:.12s">
       Screens from the Blueshore Technologies platform I built end to end — the operations
       dashboard, the CRM, the marketing site and the AI assistant. <span class="hl">Click any screen
@@ -1378,7 +1576,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="architecture">
   <div class="wrap">
     <p class="eyebrow rv">Architecture, documented</p>
-    <h2 class="rv" style="--d:.06s">Every system<br>ships with its map.</h2>
+    <h2 class="rv" style="--d:.06s">Every system ships with its map.</h2>
     <p class="lede rv" style="--d:.12s">
       Handover documentation from the same platform. If the next engineer can't read how it
       works, it isn't finished.
@@ -1417,7 +1615,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect sect--invert" id="results">
   <div class="wrap">
     <p class="eyebrow rv">Engineering case studies</p>
-    <h2 class="rv" style="--d:.06s">Four engagements,<br>measured the same way.</h2>
+    <h2 class="rv" style="--d:.06s">Four engagements, measured the same way.</h2>
     <p class="lede rv" style="--d:.12s">
       Pick the metric the business already feels. Move it. Keep the receipt.
       Delivered as a freelance engineer through <span class="hl">Blueshore Technologies</span> for their enterprise clients.
@@ -1723,6 +1921,42 @@ h1 mark { background: none; color: var(--cobalt); }
         </div>
       </article>
     </div>
+
+    <!-- Interactive Business Impact & ROI Estimator -->
+    <div class="roi-calc rv" style="--d:.2s">
+      <div class="eyebrow" style="margin-bottom:8px">Business Impact &amp; ROI Simulator</div>
+      <h3 style="font-size:1.2rem; margin-bottom:18px">Estimate cost savings &amp; support deflection for your scale</h3>
+      <div class="roi-calc__grid">
+        <div class="roi-calc__inputs">
+          <div class="roi-group">
+            <label>Current Monthly Cloud Spend: <span id="valCloud">$15,000</span></label>
+            <input type="range" class="roi-slider" id="slideCloud" min="3000" max="50000" step="1000" value="15000">
+          </div>
+          <div class="roi-group">
+            <label>Monthly Support Inquiries: <span id="valTickets">5,000</span></label>
+            <input type="range" class="roi-slider" id="slideTickets" min="500" max="25000" step="500" value="5000">
+          </div>
+        </div>
+        <div class="roi-calc__outputs">
+          <div class="roi-stat">
+            <b id="outInfra">$122.8K</b>
+            <span>Annual Cloud Savings</span>
+          </div>
+          <div class="roi-stat">
+            <b id="outDeflect">4,210 / mo</b>
+            <span>Support Tickets Deflected</span>
+          </div>
+          <div class="roi-stat">
+            <b id="outCost">$176.8K</b>
+            <span>Annual Support Savings</span>
+          </div>
+          <div class="roi-stat">
+            <b id="outSla">&lt; 1.2s</b>
+            <span>AI Response SLA</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1732,7 +1966,7 @@ h1 mark { background: none; color: var(--cobalt); }
     <div class="about">
       <div class="about__head">
         <p class="eyebrow rv">Who you'd be working with</p>
-        <h2 class="rv" style="--d:.06s">One engineer,<br>end to end.</h2>
+        <h2 class="rv" style="--d:.06s">One engineer, end to end.</h2>
       </div>
       <div class="about__body">
         <div class="rv" style="--d:.1s">
@@ -1767,7 +2001,7 @@ h1 mark { background: none; color: var(--cobalt); }
 <section class="sect" id="words">
   <div class="wrap">
     <p class="eyebrow rv">What clients say</p>
-    <h2 class="rv" style="--d:.06s">The part I can't<br>measure myself.</h2>
+    <h2 class="rv" style="--d:.06s">The part I can't measure myself.</h2>
     <div class="quotes">
       <blockquote class="q q--lead card rv">
         <div>
@@ -2200,6 +2434,34 @@ h1 mark { background: none; color: var(--cobalt); }
   document.getElementById('trestart').addEventListener('click', function(){
     qi = 0; outcome = null; quiz.style.display = ''; vBox.classList.remove('show'); paint();
   });
+  /* Business Impact & ROI Simulator Logic */
+  var sCloud = document.getElementById('slideCloud'), sTickets = document.getElementById('slideTickets');
+  var vCloud = document.getElementById('valCloud'), vTickets = document.getElementById('valTickets');
+  var oInfra = document.getElementById('outInfra'), oDeflect = document.getElementById('outDeflect'),
+      oCost = document.getElementById('outCost'), oSla = document.getElementById('outSla');
+
+  if (sCloud && sTickets) {
+    function updateRoi() {
+      var c = parseInt(sCloud.value, 10);
+      var t = parseInt(sTickets.value, 10);
+      
+      vCloud.textContent = '$' + c.toLocaleString();
+      vTickets.textContent = t.toLocaleString();
+      
+      var infraSaved = Math.round(c * 0.682 * 12);
+      var ticketsDeflected = Math.round(t * 0.842);
+      var supportSaved = Math.round(t * 0.842 * 3.5 * 12);
+      
+      oInfra.textContent = '$' + (infraSaved / 1000).toFixed(1) + 'K';
+      oDeflect.textContent = ticketsDeflected.toLocaleString() + ' / mo';
+      oCost.textContent = '$' + (supportSaved / 1000).toFixed(1) + 'K';
+      oSla.textContent = t > 10000 ? '< 1.5s' : '< 1.2s';
+    }
+    sCloud.addEventListener('input', updateRoi);
+    sTickets.addEventListener('input', updateRoi);
+    updateRoi();
+  }
+
   paint();
 })();
 </script>
