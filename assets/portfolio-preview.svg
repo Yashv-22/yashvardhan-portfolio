@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Yashvardhan Mishra portfolio</title>
+  <desc id="description">Full-stack software engineer and applied AI specialist based in Kanpur, India.</desc>
+  <rect width="1200" height="630" fill="#f5f3ee"/>
+  <path d="M785 0h415v630H785z" fill="#ebe8df"/>
+  <path d="M785 0v630" stroke="#d7d8d0" stroke-width="2"/>
+  <rect x="91" y="91" width="66" height="66" fill="none" stroke="#aeb5aa" stroke-width="2"/>
+  <text x="124" y="135" fill="#a84c31" font-family="monospace" font-size="20" text-anchor="middle">YM</text>
+  <text x="91" y="235" fill="#5d655f" font-family="monospace" font-size="16" letter-spacing="2">SOFTWARE ENGINEERING · KANPUR, INDIA</text>
+  <text x="91" y="340" fill="#1f2522" font-family="Georgia, serif" font-size="67" letter-spacing="-3">Yashvardhan Mishra</text>
+  <text x="91" y="408" fill="#a84c31" font-family="Arial, sans-serif" font-size="28">Full-Stack Software Engineer</text>
+  <text x="91" y="449" fill="#a84c31" font-family="Arial, sans-serif" font-size="28">&amp; Applied AI Specialist</text>
+  <text x="91" y="536" fill="#5d655f" font-family="Arial, sans-serif" font-size="18">Python backends · Web applications · Practical AI workflows</text>
+  <circle cx="993" cy="315" r="119" fill="#dbe5dd"/>
+  <text x="993" y="342" fill="#315e4d" font-family="Georgia, serif" font-size="82" text-anchor="middle">YM</text>
+  <path d="M905 488h176" stroke="#a84c31" stroke-width="2"/>
+  <text x="993" y="525" fill="#5d655f" font-family="monospace" font-size="13" letter-spacing="2" text-anchor="middle">SELECTED WORK · 07</text>
+</svg>

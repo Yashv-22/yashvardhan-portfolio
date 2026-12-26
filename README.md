@@ -1,162 +1,65 @@
 # Yashvardhan Mishra — Portfolio
 
-> *"I don't start with AI. I start with the workflow."*
+A static, responsive portfolio for Yashvardhan Mishra, a full-stack software engineer and applied AI specialist based in Kanpur, India. It presents seven projects, professional experience, technical capabilities, and direct contact links.
 
-Welcome to the official repository for **Yashvardhan Mishra's** engineering portfolio. This repository contains the source code, design assets, and architectural documentation showcasing production systems built across backend engineering, AI automation, high-throughput APIs, and cloud infrastructure.
+## Run locally
 
----
+The site has no package or build dependencies. From the repository root, start a static server:
 
-## 1. Overview
-
-I am an **AI Automation & Software Engineer**, **Backend Systems Engineer**, and **Full-Stack Developer** based in India. I specialize in replacing repetitive manual operations with deterministic production systems, grounded AI pipelines, and measurable business telemetry.
-
-My work spans B2B operating platforms, real-time analytics telemetry, vector-grounded RAG assistants, and high-performance cloud backends.
-
----
-
-## 2. What I Build
-
-- **Production Backend Systems**: High-throughput REST & WebSocket APIs engineered for reliability and sub-second latency.
-- **Custom B2B Operating Platforms**: End-to-end CRMs, visitor intelligence platforms, proposal generators, and invoicing modules.
-- **Grounded AI Automation**: PGVector-backed RAG engines, prompt-injection firewalls, structured data extraction, and human-in-the-loop decision workflows.
-- **Cloud Infrastructure & FinOps**: Containerized microservices, zero-trust IAM policies, and cloud cost optimization architectures.
-
----
-
-## 3. Core Capabilities
-
-| Pillar | Focus & Implementation |
-| :--- | :--- |
-| **Deterministic Backend Core** | Django, Django REST Framework, FastAPI, PostgreSQL, Redis caching, Celery task queues. |
-| **Grounded AI & RAG** | PGVector similarity retrieval, Gemini / Claude LLM integration, prompt sanitization, JSON schema enforcement. |
-| **Real-Time Telemetry** | WebSockets over Django Channels, live visitor event streams, analytics dashboards. |
-| **Cloud & DevOps** | Docker containerization, AWS (EC2, S3, RDS), Nginx reverse proxying, SSL, CI/CD pipeline automation. |
-| **Performance Engineering** | Database indexing, query tuning, sub-300ms P99 latency SLA maintenance, 99.8%+ uptime. |
-
----
-
-## 4. Technology Stack
-
-- **Languages**: Python, JavaScript (ES6+), SQL, HTML5, CSS3
-- **Frameworks & Libraries**: Django 5, Django REST Framework, FastAPI, Django Channels, Next.js, Node.js
-- **Databases & Caching**: PostgreSQL 15 (PGVector), Redis 7, MongoDB
-- **AI & Data Pipelines**: OpenPyXL, RAG Pipelines, Vector Embeddings, Prompt Guardrails, Canonical Taxonomies
-- **Infra & Tooling**: Docker, AWS, Nginx, Gunicorn, Celery, Git, Linux/Bash
-
----
-
-## 5. Featured Work
-
-### 1. BlueShore Technologies Platform
-- **Type**: Live Enterprise Operating System (2026)
-- **Architecture**: Django 5, DRF, Channels, PostgreSQL, Redis, Gemini RAG, WebSockets
-- **Highlights**: Unified CRM, Kanban deal flow, real-time visitor telemetry, and grounded AI assistant for lead qualification.
-- **Link**: [blueshoretech.com](https://blueshoretech.com)
-
-### 2. Operational Intelligence & Decision Mapping (HELIOS)
-- **Type**: AI Decision Pipeline Engine
-- **Architecture**: FastAPI, PGVector RAG, OpenPyXL, Signed Webhooks, Canonical Taxonomy Normalization
-- **Highlights**: Extracts atomic claims from qualitative evidence, resolves multi-source terminology onto a unified taxonomy, and detects contradictions for human analyst review.
-
-### 3. CloudPulse FinOps & Cloud Governance
-- **Type**: Infrastructure Governance Platform
-- **Architecture**: FastAPI, Next.js, Docker, AWS IAM, Terraform
-- **Highlights**: Automated zero-trust IAM policy generation and cloud asset utilization tracking cutting infrastructure costs by ~30%.
-
-### 4. London Berry Clothing
-- **Type**: Headless Brand & E-Commerce Storefront
-- **Architecture**: Next.js, Django REST Framework, PostgreSQL, ISR
-- **Highlights**: Optimized digital storefront serving 200+ exclusive retail outlets across India with sub-second page loads and 98/100 Core Web Vitals.
-
----
-
-## 6. Engineering Approach
-
-I approach every system with a strict diagnostic sequence:
-
-```
-Problem / Bottleneck
-   │
-   ├── 01. Workflow Redesign (Map deterministic vs probabilistic tasks)
-   ├── 02. Deterministic Core (Build APIs, database models & queues)
-   ├── 03. AI Automation (Apply RAG & LLMs only where intelligence is required)
-   ├── 04. Human Oversight (Enforce review boundaries on critical outputs)
-   └── 05. Telemetry & Measurement (Track Latency, Cost, Deflection & SLA)
+```powershell
+py -m http.server 8000
 ```
 
-- **Deterministic First**: If a task can be solved with rules, database queries, or regex, do not reach for an LLM.
-- **Grounded AI**: Every AI output must trace back to immutable source evidence with zero hallucination.
-- **Human in the Loop**: The model proposes, the evidence supports, but a human governs.
-- **Quantified Outcomes**: Benchmark every release against P99 latency, infra cost, and deflection metrics.
+Then open [http://localhost:8000](http://localhost:8000). If the Python launcher is unavailable, use any static HTTP server. Serving over HTTP makes project paths and image loading behave like a deployment.
 
----
+## Project pages
 
-## 7. Portfolio Website Features
+`projects.json` contains project metadata, links, and image details. `case-studies.json` contains each case study's project-specific narrative and evidence boundaries. After editing either file, regenerate the static pages with:
 
-The portfolio website (`index.html`) is built as a self-contained, ultra-performant single-page Web Application featuring:
-
-- **Dark & Light Mode**: Theme toggling with system/localStorage memory and smooth transition physics.
-- **Interactive Workflow Triage Widget**: 4-step interactive terminal quiz triaging workloads into automation vs AI sprints.
-- **Continuous Tech Marquee**: 60fps infinite scrolling ticker showcasing core tech stack tools.
-- **Interactive Architecture Diagram Viewer**: Tabbed viewer for Request Flow, AI Workflow, and Data Model diagrams.
-- **Visual Benchmark Metric Charts**: Graphical before-and-after progress bar grids detailing performance gains.
-- **Fullscreen Screenshot Lightbox Modal**: High-res screenshot viewer with keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`) and zoom.
-- **Responsive Navigation**: Glassmorphic header with scroll progress bar and side-curtain mobile menu drawer.
-
----
-
-## 8. Local Development
-
-To run the portfolio website locally on your machine:
-
-### Option A: Using any Static HTTP Server
-```bash
-# Using Node.js npx serve
-npx serve .
-
-# OR using Python built-in HTTP server
-python -m http.server 8000
-```
-Then open `http://localhost:8000` in your web browser.
-
-### Option B: Direct File Viewing
-Simply double-click `index.html` or open it directly in Google Chrome, Microsoft Edge, Safari, or Firefox.
-
----
-
-## 9. Deployment
-
-This repository is optimized for instant deployment to any static web hosting platform:
-
-- **GitHub Pages**: Set source branch to `main` and root `/` directory.
-- **Vercel / Netlify / Cloudflare Pages**: Connect this GitHub repository (`Yashv-22/yashvardhan-portfolio`) with zero build command required.
-- **Nginx / Apache / S3**: Copy `index.html` and `assets/` to your server's www root.
-
----
-
-## 10. Project Structure
-
-```
-yashvardhan-portfolio/
-├── index.html            # Main single-page portfolio application
-├── assets/               # Screenshots, architecture diagrams, and images
-│   ├── ai-workflow.webp
-│   ├── chatbot.webp
-│   ├── crm.webp
-│   ├── dashboard.webp
-│   ├── data-model.webp
-│   ├── hero-portrait.webp
-│   ├── homepage.webp
-│   └── request-flow.webp
-├── leads_db.json         # Sample lead pipeline dataset
-├── .gitignore            # Git ignore rules
-└── README.md             # Repository documentation
+```powershell
+node tools/build-project-pages.js
 ```
 
----
+The generator writes one static case-study page under `projects/<slug>/index.html` for each project. Page titles, descriptions, project details, links, and image-viewer markup are present in the generated HTML without a client-side content fetch.
 
-## 11. License & Copyright
+## Updating project content
 
-© 2026 **Yashvardhan Mishra**. All rights reserved.
+1. Edit the matching project in `projects.json` and its narrative in `case-studies.json`.
+2. Keep roles, features, technology names, links, and implementation status aligned with repository or project evidence.
+3. Run `node tools/build-project-pages.js`.
+4. Update the matching homepage row in `index.html` so the short summary, image, and caption remain consistent.
+5. Check every internal page, direct refresh, and external action in a browser.
 
-*The codebase, design elements, content, and personal assets contained in this repository are for personal portfolio presentation and review. Unauthorized cloning or distribution of personal media assets is prohibited.*
+The two website-only entries stay concise because this repository does not include implementation notes for those projects. Case studies use specific flows and decisions where project documentation supports them, and state the scope limits where it does not.
+
+## Screenshots and privacy
+
+Inspect screenshots at full size before adding them. Redact client names, account identifiers, private records, financial values, and other confidential details. Do not leave an unredacted source image in the deployable `assets/` directory; keep any retained originals outside the repository and deployment root.
+
+The BlueShore, HELIOS, Economic Intelligence, and CloudPulse images are sanitized layout redraws with source data omitted. ASCEND keeps its real interface screenshots with the private account handle and a named sample entry covered. The source screenshots and unused legacy diagrams are retained in a private folder outside this repository. The layout redraws can be regenerated with `tools/sanitize-preview-assets.py` when the source folder is available; the script needs Pillow.
+
+For new images, update `image`, `width`, `height`, and `alt` in `projects.json`. Add a `secondaryImage` object for an additional viewport. Keep the corresponding homepage image, caption, and case-study note aligned. Use `loading="lazy"` for below-the-fold homepage images; project detail images load eagerly because they are the page's primary content.
+
+## Resume and experience
+
+No current resume was available during this refinement. The homepage names the employers supplied in the brief but leaves individual titles, dates, and responsibilities out until they can be verified. It uses a mail link to request a resume copy. When a verified PDF is available, add it as `assets/Yashvardhan-Mishra-Resume.pdf`, replace the request link in `index.html` with a download link, and verify that the file opens.
+
+## Technologies and assets
+
+- Plain HTML, CSS, and JavaScript; no framework or runtime dependency.
+- Light and dark themes, mobile navigation, a short CSS technology-strip introduction that settles into a horizontally scrollable list, and a native image-viewer dialog.
+- Local SVG favicon and social preview artwork; no external font or icon requests.
+- `styles.css` contains design tokens, spacing, project rows, and responsive styles. `script.js` contains theme, navigation, image-viewer, and copyright-year behavior.
+- Edit the technology strip directly in `index.html`. Theme colors and motion preferences live in `styles.css`.
+
+The Brihaspati and ROI Valley homepage images use optimized WebP sources with the original public-page screenshots as fallbacks. The ASCEND images use sanitized PNG fallbacks and WebP sources. The portrait uses the existing WebP source with a JPEG fallback. Dashboard content that contained private data is not served from this repository.
+
+## Validation
+
+There is no automated test suite. The project-page builder and client JavaScript can be syntax-checked with `node --check`. Static checks cover page generation, HTML structure, local links and assets, image dimensions, privacy-sensitive source files, and external-link attributes. Rendered browser and responsive viewport checks remain necessary before deployment. The supplied loopback preview is not reachable through the available remote QA route, and the current browser policy blocks local browser inspection.
+
+## Deployment
+
+Deploy the repository root to a static host with no build command. The production domain has not been confirmed. Set an absolute canonical URL, `og:url`, absolute social image URL, and sitemap after the production host is known; this avoids publishing a guessed domain. `robots.txt` currently allows indexing without naming a sitemap.
+
+No deployment or external publishing is performed by this repository workflow.

@@ -1,0 +1,193 @@
+{
+  "blueshore": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Architecture and workflow",
+        "intro": "The engineering case study and public repository describe a modular Django application with a shared business domain.",
+        "items": [
+          {"title": "Website and intake", "body": "Public pages and API endpoints handle enquiries, careers intake and content discovery."},
+          {"title": "CRM domain", "body": "Relational models connect leads, clients, projects, proposals, contracts and invoices."},
+          {"title": "AI assistance", "body": "A Gemini-backed API supports service conversations, contextual helpers and lead capture, with fallback handling for provider errors."},
+          {"title": "Background work", "body": "Redis and Celery separate queued tasks from request handling; PostgreSQL stores application records."},
+          {"title": "Visitor activity", "body": "Channels consumers and ASGI routing are defined for event-oriented visitor interfaces."}
+        ]
+      },
+      {
+        "type": "decisions",
+        "heading": "Engineering decisions",
+        "intro": "The platform uses a shared Django codebase while keeping its business areas organized as separate applications.",
+        "items": [
+          {"title": "Modular Django codebase", "body": "The engineering study identifies ten Django application packages inside one codebase; they are not ten independent services."},
+          {"title": "Keep business records related", "body": "A relational model keeps customer and commercial workflows connected instead of splitting them into unrelated records."},
+          {"title": "Separate request and background work", "body": "Redis and Celery provide infrastructure for queued work and messaging outside the normal HTTP request path."},
+          {"title": "Protect staff operations", "body": "The documented code includes staff-only views, API serializers and rate limits around public submissions."},
+          {"title": "Handle external AI failure", "body": "Chat handlers provide fallback responses when the external Gemini service raises an error."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Deployment and evidence boundary",
+        "body": "The repository defines PostgreSQL, Redis, ClamAV, a web service, a Celery worker and Nginx in Compose. It starts the published web service with Gunicorn/WSGI while the source also defines an ASGI route for Channels. The configuration does not establish end-to-end WebSocket service in that deployment. No adoption, uptime or business-impact figures are claimed, and staff-only behavior was not independently tested for this portfolio."
+      }
+    ]
+  },
+  "brihaspati-infotech": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Public website structure",
+        "intro": "The public site helps visitors move from a broad company offering to a service area and contact path.",
+        "items": [
+          {"title": "Introduce the company", "body": "The homepage presents its software and AI-focused positioning."},
+          {"title": "Group the offering", "body": "Navigation separates AI capabilities from web, commerce, platform and software services."},
+          {"title": "Continue the conversation", "body": "Company, case-study and contact paths give visitors a next step after exploring services."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Implementation scope",
+        "body": "My role was website development. A project repository and implementation specification were not available with the portfolio materials, so this case study describes the public experience without guessing a framework, internal system or business result."
+      }
+    ]
+  },
+  "roi-valley": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Public website structure",
+        "intro": "The website organizes marketing services and supporting material around a consultation journey.",
+        "items": [
+          {"title": "Explore services", "body": "Visitors can browse advertising, search and copywriting service areas."},
+          {"title": "Review supporting material", "body": "Client-result examples, company information and articles provide context for the service offer."},
+          {"title": "Request a consultation", "body": "Consultation actions are placed alongside the service and company content."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Implementation scope",
+        "body": "My role was website development. No project repository or technical specification was available with the portfolio materials. The public site structure is described here; its client examples are not presented as outcomes of my work."
+      }
+    ]
+  },
+  "helios": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Documented system responsibilities",
+        "intro": "The engineering handoff describes a pipeline for preserving evidence while proposing and checking interpretations. It warns that the exact active call order and runtime behavior still need independent verification.",
+        "items": [
+          {"title": "Retain source responses", "body": "Questionnaire answers remain the evidence layer from which later interpretations can be traced."},
+          {"title": "Propose structured claims", "body": "LLM extraction and SLM classification help turn response text into reviewable candidates; model agreement is not treated as proof."},
+          {"title": "Validate meaning", "body": "Deterministic checks are intended to verify source witnesses, proposition types and supported meaning before admission."},
+          {"title": "Represent decision relationships", "body": "The documented pipeline includes candidate reasoning, identity consolidation, authority projection, and input or condition binding."},
+          {"title": "Publish reviewable output", "body": "Validated snapshots and graph structures feed diagnosis, workspace, API and export views."}
+        ]
+      },
+      {
+        "type": "decisions",
+        "heading": "Semantic boundaries",
+        "intro": "Decision mapping requires more than finding similar words in a response.",
+        "items": [
+          {"title": "Evidence is not automatically a decision", "body": "A source statement, a required input and a recurring consequential choice are separate concepts."},
+          {"title": "Keep actor roles distinct", "body": "Decision owner, performer, approver, veto, consultant and escalation recipient should remain different relationships when the evidence supports them."},
+          {"title": "Preserve uncertainty", "body": "Missing, insufficient, disputed and unresolved evidence must not be silently converted into a positive or negative fact."},
+          {"title": "Keep model output bounded", "body": "Language models propose interpretations; validation and human review provide separate checks around source meaning."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Implementation status",
+        "body": "The supplied handoff separates documented current architecture, observations, proposed improvements and unverified behavior. Its proposed compiler direction is not described here as implemented. This portfolio summary does not claim that reported issues are fixed, that a current end-to-end run passed, or that the system is production-ready."
+      }
+    ]
+  },
+  "ascend": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Operational workflow",
+        "intro": "The repository describes a local-first workflow for a single owner, from evaluating an opportunity through recording completed commercial work.",
+        "items": [
+          {"title": "Review opportunities", "body": "Capture and review prospective work while retaining its source context."},
+          {"title": "Shape an engagement", "body": "Record quotes, agreements, projects, milestones and changes to scope."},
+          {"title": "Track delivery", "body": "Keep client work and delivery records in the same operational workspace."},
+          {"title": "Record finances", "body": "Manage invoices and record payments, refunds, credits and expenses."}
+        ]
+      },
+      {
+        "type": "decisions",
+        "heading": "Engineering choices",
+        "items": [
+          {"title": "Local-first storage", "body": "The documented single-owner application uses Django with SQLite rather than claiming a hosted multi-tenant product."},
+          {"title": "Owner-reviewed work", "body": "Opportunity and commercial records support manual review. The repository states that the app does not send outreach messages."},
+          {"title": "Record actual transactions", "body": "Revenue is represented through recorded financial activity rather than inferred from drafts or proposals."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Status",
+        "body": "The repository describes ASCEND as an operational beta. It is a single-owner local workspace; no hosted deployment or business outcome is claimed."
+      }
+    ]
+  },
+  "economic-intelligence": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Research workflow",
+        "intro": "The repository describes a path from source material toward evidence-linked analysis and a next research decision.",
+        "items": [
+          {"title": "Ingest sources", "body": "Collect material from supported documents and research inputs."},
+          {"title": "Extract claims", "body": "Represent findings with links back to source material and provenance."},
+          {"title": "Check relationships", "body": "Compare claims across sources and surface contradictions for review."},
+          {"title": "Connect evidence", "body": "Assemble a knowledge graph to support opportunity and unit-economics analysis."},
+          {"title": "Review the next question", "body": "Adversarial checks and research-direction components help identify what needs more evidence."}
+        ]
+      },
+      {
+        "type": "decisions",
+        "heading": "Engineering decisions",
+        "items": [
+          {"title": "Preserve provenance", "body": "Claims remain connected to the material they came from so that analysis can be reviewed."},
+          {"title": "Separate evidence from inference", "body": "Opportunity analysis is downstream of source collection and claim organization."},
+          {"title": "Expose partial scope", "body": "The repository marks parts of the research director and learning architecture as partially implemented."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Evidence boundary",
+        "body": "This case study summarizes repository-described capabilities. It does not claim guaranteed research accuracy, profitability, financial returns or a complete autonomous research loop."
+      }
+    ]
+  },
+  "cloudpulse": {
+    "sections": [
+      {
+        "type": "flow",
+        "heading": "Application shape",
+        "intro": "The public repository contains a Python API backend and a Next.js interface. The portfolio shows a sanitized layout redraw of the supplied dashboard, with account and cost data omitted.",
+        "items": [
+          {"title": "Resource visibility", "body": "The dashboard presents cloud resources as a review surface."},
+          {"title": "Cost analysis", "body": "Spend signals and cost views are shown for operator inspection."},
+          {"title": "Optimization review", "body": "The interface includes areas for considering opportunities; this is not evidence of realized savings."},
+          {"title": "Governance", "body": "The project frames infrastructure review around cost and governance workflows."}
+        ]
+      },
+      {
+        "type": "decisions",
+        "heading": "Implementation evidence",
+        "items": [
+          {"title": "Frontend and API", "body": "Public package files show a Next.js, React and TypeScript frontend alongside a FastAPI backend."},
+          {"title": "Data and job infrastructure", "body": "Backend dependency files include SQLAlchemy, PostgreSQL drivers, Redis, Celery and Boto3."},
+          {"title": "Keep the claim narrow", "body": "Repository dependencies and dashboard screens do not, by themselves, verify live cloud-account ingestion or functioning recommendations."}
+        ]
+      },
+      {
+        "type": "note",
+        "heading": "Evidence boundary",
+        "body": "The published image is a sanitized layout redraw with account, resource, and cost values omitted. The public repository does not provide a full feature-status narrative or a verified live deployment. No savings, compliance, or production result is claimed."
+      }
+    ]
+  }
+}
